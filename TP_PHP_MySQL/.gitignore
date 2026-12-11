@@ -1,0 +1,3 @@
+.env
+TP06_UPLOAD/uploads/*
+!TP06_UPLOAD/uploads/.htaccess

@@ -6,7 +6,7 @@ function nouveau(): void {
 }
 $ok = $err = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['refresh'])) {
-    if (hash_equals($_SESSION['captcha'] ?? '', post('code')) && post('message') !== '') $ok = 'Code correct, message accepté.';
+    if (hash_equals($_SESSION['captcha'] ?? '', post('code')) && post('message') !== '') $ok = 'Code correct, message accepté : « ' . e(post('message')) . ' »';
     else $err = 'Code incorrect ou message vide. Un nouveau code a été généré.';
     nouveau();
 } elseif (isset($_POST['refresh']) || empty($_SESSION['captcha'])) nouveau();

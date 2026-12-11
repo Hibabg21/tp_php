@@ -1,8 +1,10 @@
 <?php
 session_start();
+$env = @parse_ini_file(__DIR__ . '/../.env') ?: [];
 function db(): PDO {
     static $p;
-    return $p ??= new PDO('mysql:host=localhost;dbname=tp_php;charset=utf8mb4', 'root', '', [
+    global $env;
+    return $p ??= new PDO('mysql:host='.($env['DB_HOST'] ?? 'localhost').';dbname='.($env['DB_NAME'] ?? 'tp_php').';charset=utf8mb4', $env['DB_USER'] ?? 'root', $env['DB_PASS'] ?? '', [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES => false,
@@ -16,7 +18,7 @@ function csrf(): string {
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !hash_equals($_SESSION['csrf'] ?? '', post('csrf'))) {
     http_response_code(403);
-    exit('Requete refusee : rechargez la page (ou fichier trop volumineux).');
+    exit('Requête refusée : rechargez la page (ou fichier trop volumineux).');
 }
 function top(string $t): void {
     echo '<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.e($t).'</title><link rel="stylesheet" href="style.css"><main><h1>'.e($t).'</h1>';
